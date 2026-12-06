@@ -3,8 +3,11 @@
 A responsive portfolio about my experience, studies, software projects and growth toward full-stack development.
 
 ## Pages
-- `index.html` — Developer journey, projects and Experience gallery.
-- `studio.html` — Personal project studio with selected builds and development approach.
+- `index.html` — Developer journey, skills, projects and Experience gallery.
+- `studio.html` — Projects I have built or tested, plus LifeSync which is currently in development and testing.
+
+## Technology stack
+This portfolio is built with HTML5, CSS3 and vanilla JavaScript. Firebase Hosting serves the static pages, and the homepage loads the Firebase JavaScript SDK for Analytics.
 
 ## Local preview
 Open `index.html` with VS Code Live Server or another local HTTP server.
