@@ -9,6 +9,9 @@ A responsive portfolio about my experience, studies, software projects and growt
 ## Technology stack
 This portfolio is built with HTML5, CSS3 and vanilla JavaScript. Firebase Hosting serves the static pages, and the homepage loads the Firebase JavaScript SDK for Analytics.
 
+## Tests
+Run the built-in Node.js test suite with `npm test`. It checks chatbot answer matching, page-specific prompts, script loading order and session-only chat history. No third-party test dependencies are required.
+
 ## Local preview
 Open `index.html` with VS Code Live Server or another local HTTP server.
 
