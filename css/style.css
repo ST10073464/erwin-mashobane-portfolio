@@ -359,3 +359,5 @@
 /* Keep the back-to-top control above the Erwin’s Guide launcher. */
 @media(min-width:601px){.floating-actions{bottom:88px}}
 @media(max-width:600px){.floating-actions{bottom:calc(94px + env(safe-area-inset-bottom,0px))}}
+
+.guide-tools{display:flex;align-items:center;gap:7px}.guide-clear,.guide-minimize{min-height:34px;padding:0 9px;border:0;border-radius:8px;background:#ffffff1a;color:#fff;font-family:inherit;font-size:11px;font-weight:600;cursor:pointer}.guide-minimize{font-size:22px;line-height:1}.guide-tools button:hover{background:#ffffff30}.guide-typing{color:#66798a;font-style:italic}
