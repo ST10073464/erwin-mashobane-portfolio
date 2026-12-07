@@ -20,11 +20,11 @@
  {keys:['contact','whatsapp','message','email'],text:'You can email Erwin at emasho@gmail.com or start a WhatsApp message using the button below. WhatsApp opens separately, so you can return here and keep chatting while you wait.'}
  ];
  function add(text,who='bot',wa=false){const el=document.createElement('div');el.className='guide-message guide-'+who;el.textContent=text;if(wa){const a=document.createElement('a');a.className='guide-whatsapp';a.href='https://wa.me/27697016915?text='+encodeURIComponent('Hello Erwin, I visited your portfolio and would like to connect.');a.target='_blank';a.rel='noopener noreferrer';a.textContent='Continue to WhatsApp and type your message';el.append(document.createElement('br'),a);}messages.append(el);messages.scrollTop=messages.scrollHeight;}
- function save(){localStorage.setItem(key,JSON.stringify({html:messages.innerHTML,page:studio?'studio':'main'}));}
+ function save(){sessionStorage.setItem(key,JSON.stringify({html:messages.innerHTML,page:studio?'studio':'main'}));}
  function greet(){add(studio?'Welcome to Erwin’s Studio. Ask about projects he has built and tested, what he can do, or what he is developing.':'Welcome! Ask me about Erwin, his skills, experience, or what he is willing to learn.');}
  function clearChat(){messages.replaceChildren();greet();save();}
  function answer(q){let t=q.toLowerCase();if(/^(hi|hello|hey|good morning|good afternoon)\b/.test(t))return 'Hello! I can answer questions using information on this website. What would you like to know?';let found=answers.map(a=>({answer:a,score:Math.max(0,...a.keys.filter(k=>t.includes(k)).map(k=>k.length))})).sort((a,b)=>b.score-a.score)[0];return found?.score ? found.answer.text : 'I don’t have a prepared answer for that yet. Erwin is willing to learn, and you can contact him directly to discuss it.';}
- try{const saved=JSON.parse(localStorage.getItem(key)||'null');if(saved?.html)messages.innerHTML=saved.html;}catch{localStorage.removeItem(key);}
+ try{const saved=JSON.parse(sessionStorage.getItem(key)||'null');if(saved?.html)messages.innerHTML=saved.html;}catch{sessionStorage.removeItem(key);}
  if(!messages.childElementCount)greet();
  function submit(q){q=q.replace(/[<>]/g,'').trim();if(!q)return;add(q,'user');const typing=document.createElement('div');typing.className='guide-message guide-bot guide-typing';typing.textContent='Erwin’s Guide is thinking…';messages.append(typing);messages.scrollTop=messages.scrollHeight;window.setTimeout(()=>{typing.remove();add(answer(q),'bot',/whatsapp|contact/i.test(q));save();},250);}
  prompts.forEach(p=>{let b=document.createElement('button');b.type='button';b.textContent=p;b.addEventListener('click',()=>submit(p));suggestions.append(b);});
