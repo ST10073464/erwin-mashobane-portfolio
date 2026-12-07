@@ -2,6 +2,9 @@ const guideAnswers=[
  {keys:['what are the answers based on','what is this based on','based on what','answers based on'],text:'The answers are based on Erwin’s own experience and the information he has shared about himself, his skills, work history and projects. He wrote the prepared responses himself, so they describe his experience rather than making up new claims.'},
  {keys:['hardcoded','prepared answers','how does this chatbot work','how does erwin’s guide work'],text:'Yes. Erwin’s Guide is hardcoded: it matches your question to prepared answers written from information on Erwin’s website and his own experience. It does not generate answers with AI or call an API. If a question is outside those prepared topics, it will say it does not have that answer yet.'},
  {keys:['adding features to the website','add new features','adding features','new features'],text:'Yes. I add new features when they are needed, fit in with the website, and serve its purpose. I aim for each update to support the site and make it more useful.'},
+ {keys:['skills and experience','what skills and experience'],text:'Erwin is studying Software Development and has practical front-end skills in HTML, CSS and JavaScript, along with back-end and API work using C# and ASP.NET Core. He has professional experience in document administration, data capture and project coordination.'},
+ {keys:['what is erwin learning','what is he learning'],text:'Erwin is studying toward a Diploma in Information Technology – Software Development. He is expanding his skills in C#, APIs, unit testing and databases, while continuing to build and test web and Android projects.'},
+ {keys:['willing to learn new tools','learn new tools'],text:'Yes. Erwin is open to learning new tools and technologies when they fit the project. He is honest about what he has already done and what he would need to learn.'},
  {keys:['about me','about erwin','who are you','who is erwin','yourself'],text:'I’m Erwin Mashobane, an IT professional and Software Development student. I bring experience in administration, data capture and project coordination, and keep growing my development skills through practical projects.'},
  {keys:['skill','front end','frontend','html','css','javascript','website','web development'],text:'Erwin works with HTML, CSS and JavaScript to build responsive websites and interfaces. He focuses on accessible layouts, form validation, browser storage and website testing.'},
  {keys:['backend','back end','api','c#','asp.net','firebase','database'],text:'Erwin is developing back-end skills with C#, ASP.NET Core and REST APIs, and has worked with Firebase Authentication, Cloud Firestore and SQL databases.'},
@@ -16,8 +19,8 @@ const guideAnswers=[
  {keys:['contact','whatsapp','message','email'],text:'You can email Erwin at emasho@gmail.com or start a WhatsApp message using the button below. WhatsApp opens separately, so you can return here and keep chatting while you wait.'}
 ];
 const guidePrompts={
- main:['Tell me about Erwin','What skills does Erwin have?','What experience does Erwin have?','Is Erwin willing to learn?','Can I contact Erwin on WhatsApp?'],
- studio:['What projects have you built and tested?','Tell me about LifeSync','What can Erwin help build?','Can I contact Erwin on WhatsApp?']
+ main:['Who is Erwin?','What skills and experience does Erwin have?','What is Erwin learning?','Is Erwin willing to learn new tools?','How can I contact Erwin?'],
+ studio:['What projects has Erwin built and tested?','Tell me about LifeSync','Who created this website?','How does Erwin’s Guide work?','Can Erwin build a chatbot with a paid API?']
 };
 function answer(question){
  const text=String(question||'').toLowerCase();

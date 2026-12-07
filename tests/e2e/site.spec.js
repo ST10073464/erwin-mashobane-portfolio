@@ -29,8 +29,8 @@ test('studio presents the featured projects, portfolio ownership and guide proje
 test('main and Studio chatbot give page-specific suggestions and distinct answers', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button',{name:/Erwin’s Guide/}).click();
-  await expect(page.getByRole('button',{name:/Tell me about Erwin/})).toBeVisible();
-  await page.getByRole('button',{name:/What skills does Erwin have/}).click();
+  await expect(page.getByRole('button',{name:/Who is Erwin/})).toBeVisible();
+  await page.getByRole('button',{name:/What skills and experience does Erwin have/}).click();
   await expect(page.getByText(/HTML, CSS and JavaScript/)).toBeVisible();
   await page.goto('/studio.html');
   await page.getByRole('button',{name:/Erwin’s Guide/}).click();
@@ -44,15 +44,15 @@ test('chat launcher hides while open, minimizes with an active indicator, and cl
   const launcher=page.locator('.guide-launcher');
   await launcher.click();
   await expect(launcher).toBeHidden();
-  await page.getByRole('button',{name:/Can I contact Erwin on WhatsApp/}).click();
-  await expect(page.getByRole('link',{name:/Continue to WhatsApp/})).toBeVisible();
+  await page.getByRole('button',{name:/What projects has Erwin built and tested/}).click();
+  await expect(page.locator('.guide-messages').getByText(/RaceDay/)).toBeVisible();
   await page.getByRole('button',{name:'Minimize chat'}).click();
   await expect(launcher).toBeVisible();
   await expect(launcher).toHaveAttribute('aria-label',/chat in progress/i);
   await launcher.click();
   await page.getByRole('button',{name:'Clear chat'}).click();
   await expect(page.getByText(/Welcome to Erwin’s Studio/)).toBeVisible();
-  await expect(page.locator('.guide-messages').getByText(/Can I contact Erwin on WhatsApp/)).toHaveCount(0);
+  await expect(page.locator('.guide-messages').getByText(/What projects has Erwin built and tested/)).toHaveCount(0);
 });
 
 test('chat survives a refresh in the same tab and starts fresh in a new tab', async ({ page, context }) => {
@@ -130,5 +130,37 @@ test('primary pages have valid internal links, local assets and safe external ta
     for(const asset of new Set(assets)){const response=await request.get(asset);expect(response.ok(),`missing local asset ${asset}`).toBeTruthy();}
     const missingAlt=await page.locator('img').evaluateAll(imgs=>imgs.filter(img=>!img.hasAttribute('alt')).map(img=>img.src));
     expect(missingAlt,`${route} contains images without alt text`).toEqual([]);
+  }
+});
+
+
+test('chat can maximize and restore while keeping the back-to-top control visible', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));
+  await page.getByRole('button',{name:/Erwin’s Guide/}).click();
+  const panel=page.locator('.guide-panel');
+  await page.getByRole('button',{name:'Maximize chat'}).click();
+  await expect(panel).toHaveClass(/is-maximized/);
+  const expanded=await panel.boundingBox();
+  const viewport=page.viewportSize();
+  if(viewport.width>700){
+    expect(expanded.width).toBeGreaterThanOrEqual(viewport.width*0.48);
+    expect(expanded.width).toBeLessThanOrEqual(viewport.width*0.51);
+  }else{
+    expect(expanded.width).toBe(viewport.width-20);
+  }
+  await expect(page.locator('#backToTop')).toBeVisible();
+  await page.getByRole('button',{name:'Restore chat size'}).click();
+  await expect(panel).not.toHaveClass(/is-maximized/);
+});
+
+test('prepared question buttons wrap without horizontal scrolling', async ({ page }) => {
+  await page.setViewportSize({width:390,height:844});
+  for(const route of ['/','/studio.html']){
+    await page.goto(route);
+    const suggestions=page.locator('.guide-suggestions');
+    const metrics=await suggestions.evaluate(el=>({client:el.clientWidth,scroll:el.scrollWidth,buttons:el.children.length}));
+    expect(metrics.buttons).toBeGreaterThanOrEqual(5);
+    expect(metrics.scroll).toBeLessThanOrEqual(metrics.client+1);
   }
 });

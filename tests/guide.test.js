@@ -7,7 +7,7 @@ const guide = require('../js/guide-data.js');
 const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 
 test('main site and Studio offer page-specific suggested questions', () => {
-  assert.ok(guide.suggestions('main').some(question => question.includes('skills')));
+  assert.ok(guide.suggestions('main').some(question => question.includes('skills and experience')));
   assert.ok(guide.suggestions('studio').some(question => question.includes('LifeSync')));
   assert.notDeepEqual(guide.suggestions('main'), guide.suggestions('studio'));
 });
@@ -17,7 +17,9 @@ test('prepared questions resolve to their relevant answers', () => {
     ['What are the answers based on?', 'own experience'],
     ['Are its answers hardcoded?', 'hardcoded'],
     ['Do you keep adding features to the website?', 'serve its purpose'],
-    ['What skills does Erwin have?', 'HTML, CSS and JavaScript'],
+    ['What skills and experience does Erwin have?', 'front-end skills'],
+    ['What is Erwin learning?', 'Diploma in Information Technology'],
+    ['Is Erwin willing to learn new tools?', 'open to learning new tools'],
     ['What experience does Erwin have?', 'Document Assistant'],
     ['What projects have you built and tested?', 'RaceDay'],
     ['Tell me about LifeSync', 'Android lifestyle app'],
