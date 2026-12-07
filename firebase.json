@@ -1,7 +1,28 @@
 {
   "hosting": {
     "public": ".",
-    "ignore": ["firebase.json", "**/.*", "**/node_modules/**", "README.md", "assets/images/design-reference.png"],
-    "headers": [{"source":"**/*.@(css|js)","headers":[{"key":"Cache-Control","value":"public,max-age=3600"}]}]
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**",
+      "README.md",
+      "assets/images/design-reference.png",
+      "package*.json",
+      "playwright.config.js",
+      "tests/**",
+      "test-results/**",
+      "playwright-report/**"
+    ],
+    "headers": [
+      {
+        "source": "**/*.@(css|js)",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public,max-age=3600"
+          }
+        ]
+      }
+    ]
   }
 }

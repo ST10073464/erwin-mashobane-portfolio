@@ -1,5 +1,11 @@
 {
   "name": "erwin-developer-journey",
   "private": true,
-  "scripts": {"test": "node --test"}
+  "scripts": {
+    "test": "playwright test",
+    "test:unit": "node --test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
 }

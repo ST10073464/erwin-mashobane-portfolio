@@ -10,7 +10,7 @@ A responsive portfolio about my experience, studies, software projects and growt
 This portfolio is built with HTML5, CSS3 and vanilla JavaScript. Firebase Hosting serves the static pages, and the homepage loads the Firebase JavaScript SDK for Analytics.
 
 ## Tests
-Run the built-in Node.js test suite with `npm test`. It checks chatbot answer matching, page-specific prompts, script loading order and session-only chat history. No third-party test dependencies are required.
+Run the browser end-to-end suite with `npm test` (Playwright downloads Chromium once with `npx playwright install chromium`). The suite covers main and Studio content, navigation, project links, CV delivery, chatbot answers and controls, session history, back-to-top visibility, responsive overflow, and the legacy Studio redirect. Run focused answer tests with `npm run test:unit`.
 
 ## Local preview
 Open `index.html` with VS Code Live Server or another local HTTP server.
