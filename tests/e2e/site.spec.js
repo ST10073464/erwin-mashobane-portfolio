@@ -164,3 +164,24 @@ test('prepared question buttons wrap without horizontal scrolling', async ({ pag
     expect(metrics.scroll).toBeLessThanOrEqual(metrics.client+1);
   }
 });
+
+
+test('chat and page navigation fit short laptop viewports', async ({ page }) => {
+  for(const viewport of [{width:1280,height:700},{width:1024,height:768}]){
+    await page.setViewportSize(viewport);
+    for(const route of ['/','/studio.html']){
+      await page.goto(route);
+      const documentWidth=await page.evaluate(()=>document.documentElement.scrollWidth);
+      expect(documentWidth,`${route} has horizontal overflow at ${viewport.width}px`).toBeLessThanOrEqual(viewport.width+1);
+      await page.getByRole('button',{name:/Erwin’s Guide/}).click();
+      const header=await page.locator('.site-header').boundingBox();
+      const panel=await page.locator('.guide-panel').boundingBox();
+      expect(panel.y,`${route} chat is clipped above the viewport at ${viewport.height}px`).toBeGreaterThanOrEqual(header.y+header.height);
+      expect(panel.y+panel.height).toBeLessThanOrEqual(viewport.height-130);
+      await page.getByRole('button',{name:'Maximize chat'}).click();
+      const expanded=await page.locator('.guide-panel').boundingBox();
+      expect(expanded.y).toBeGreaterThanOrEqual(header.y+header.height);
+      expect(expanded.y+expanded.height).toBeLessThanOrEqual(viewport.height-130);
+    }
+  }
+});
