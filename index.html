@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#071827">
   <title>Matsopola Erwin | Developer Journey</title>
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=18">
+  <link rel="stylesheet" href="css/style.css?v=19">
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -557,12 +557,12 @@
   <div class="guide-panel" id="erwin-guide-panel" hidden>
     <header class="guide-header"><div><strong>Erwin’s Guide</strong><small>Prepared answers · About, skills and experience</small></div><div class="guide-tools"><button class="guide-clear" type="button" aria-label="Clear chat">Clear</button><button class="guide-maximize" type="button" aria-label="Maximize chat" aria-pressed="false">⛶</button><button class="guide-minimize" type="button" aria-label="Minimize chat">−</button><button class="guide-close" type="button" aria-label="Close chat">×</button></div></header>
     <div class="guide-messages" role="log" aria-live="polite" aria-relevant="additions text"></div>
-    <div class="guide-suggestions" aria-label="Suggested questions"></div>
+    <button class="guide-suggest-toggle" type="button" aria-expanded="false" aria-controls="guide-suggestions-main">View suggested questions</button><div class="guide-suggestions" id="guide-suggestions-main" aria-label="Suggested questions" hidden></div>
     <form class="guide-form"><label class="guide-sr-only" for="guide-input-main">Ask a question</label><input id="guide-input-main" name="question" autocomplete="off" placeholder="Ask about Erwin…" required><button type="submit" aria-label="Send question">Send</button></form>
     <p class="guide-note">Answers are based on information on this website.</p>
   </div>
 </section>
-<script src="js/guide-data.js?v=2" defer></script><script src="js/guide.js?v=10" defer></script>
+<script src="js/guide-data.js?v=2" defer></script><script src="js/guide.js?v=11" defer></script>
 <script type="module">
   // Import the functions you need from the SDKs you need
   import { initializeApp } from "https://www.gstatic.com/firebasejs/13.0.0/firebase-app.js";

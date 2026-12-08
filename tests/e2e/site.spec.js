@@ -29,11 +29,13 @@ test('studio presents the featured projects, portfolio ownership and guide proje
 test('main and Studio chatbot give page-specific suggestions and distinct answers', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button',{name:/Erwin’s Guide/}).click();
+  await page.getByRole('button',{name:'View suggested questions'}).click();
   await expect(page.getByRole('button',{name:/Who is Erwin/})).toBeVisible();
   await page.getByRole('button',{name:/What skills and experience does Erwin have/}).click();
   await expect(page.getByText(/HTML, CSS and JavaScript/)).toBeVisible();
   await page.goto('/studio.html');
   await page.getByRole('button',{name:/Erwin’s Guide/}).click();
+  await page.getByRole('button',{name:'View suggested questions'}).click();
   await expect(page.getByRole('button',{name:/Tell me about LifeSync/})).toBeVisible();
   await page.getByRole('button',{name:/Tell me about LifeSync/}).click();
   await expect(page.getByText(/Android lifestyle app/)).toBeVisible();
@@ -44,6 +46,7 @@ test('chat launcher hides while open, minimizes with an active indicator, and cl
   const launcher=page.locator('.guide-launcher');
   await launcher.click();
   await expect(launcher).toBeHidden();
+  await page.getByRole('button',{name:'View suggested questions'}).click();
   await page.getByRole('button',{name:/What projects has Erwin built and tested/}).click();
   await expect(page.locator('.guide-messages').getByText(/RaceDay/)).toBeVisible();
   await page.getByRole('button',{name:'Minimize chat'}).click();
@@ -58,6 +61,7 @@ test('chat launcher hides while open, minimizes with an active indicator, and cl
 test('chat survives a refresh in the same tab and starts fresh in a new tab', async ({ page, context }) => {
   await page.goto('/studio.html');
   await page.getByRole('button',{name:/Erwin’s Guide/}).click();
+  await page.getByRole('button',{name:'View suggested questions'}).click();
   await page.getByRole('button',{name:/Tell me about LifeSync/}).click();
   await expect(page.getByText(/Android lifestyle app/)).toBeVisible();
   await page.reload();
@@ -158,6 +162,8 @@ test('prepared question buttons wrap without horizontal scrolling', async ({ pag
   await page.setViewportSize({width:390,height:844});
   for(const route of ['/','/studio.html']){
     await page.goto(route);
+    await page.getByRole('button',{name:/Erwin’s Guide/}).click();
+    await page.getByRole('button',{name:'View suggested questions'}).click();
     const suggestions=page.locator('.guide-suggestions');
     const metrics=await suggestions.evaluate(el=>({client:el.clientWidth,scroll:el.scrollWidth,buttons:el.children.length}));
     expect(metrics.buttons).toBeGreaterThanOrEqual(5);
@@ -198,4 +204,19 @@ test('mobile guide launcher and compact chat stay clear of the bottom navigation
   const panel=await page.locator('.guide-panel').boundingBox();
   expect(panel.height).toBeLessThanOrEqual(480);
   expect(panel.y+panel.height).toBeLessThanOrEqual(nav.y);
+});
+
+
+test('suggested questions hide during conversation and can be reopened', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button',{name:/Erwin’s Guide/}).click();
+  const toggle=page.getByRole('button',{name:'View suggested questions'});
+  await expect(toggle).toBeVisible();
+  await expect(page.locator('.guide-suggestions')).toBeHidden();
+  await toggle.click();
+  await page.getByRole('button',{name:/Who is Erwin/}).click();
+  await expect(page.locator('.guide-suggestions')).toBeHidden();
+  await expect(page.getByRole('button',{name:'View suggested questions'})).toBeVisible();
+  await page.getByRole('button',{name:'View suggested questions'}).click();
+  await expect(page.getByRole('button',{name:/What is Erwin learning/})).toBeVisible();
 });
