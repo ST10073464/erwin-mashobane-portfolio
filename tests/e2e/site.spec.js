@@ -185,3 +185,17 @@ test('chat and page navigation fit short laptop viewports', async ({ page }) => 
     }
   }
 });
+
+
+test('mobile guide launcher and compact chat stay clear of the bottom navigation', async ({ page }) => {
+  await page.setViewportSize({width:390,height:844});
+  await page.goto('/');
+  const nav=await page.locator('.mobile-app-nav').boundingBox();
+  const launcher=page.locator('.guide-launcher');
+  const launcherBox=await launcher.boundingBox();
+  expect(launcherBox.y+launcherBox.height).toBeLessThanOrEqual(nav.y);
+  await launcher.click();
+  const panel=await page.locator('.guide-panel').boundingBox();
+  expect(panel.height).toBeLessThanOrEqual(480);
+  expect(panel.y+panel.height).toBeLessThanOrEqual(nav.y);
+});

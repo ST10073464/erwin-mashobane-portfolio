@@ -365,3 +365,6 @@
 .guide-launcher[hidden]{display:none}.guide-status-dot{width:9px;height:9px;border-radius:50%;background:#72e5a6;box-shadow:0 0 0 3px #ffffff2b}.guide-status-dot[hidden]{display:none}
 
 @media(max-width:600px){.guide-panel.is-maximized{right:10px;bottom:calc(166px + env(safe-area-inset-bottom));width:calc(100vw - 20px);height:min(72dvh,calc(100dvh - 270px));max-height:calc(100dvh - 270px)}}
+
+/* Keep the compact chat clear of mobile quick navigation. */
+@media(max-width:600px){.guide-widget{right:12px;bottom:calc(100px + env(safe-area-inset-bottom,0px))}.guide-launcher{gap:8px;padding:10px 12px;font-size:12px}.guide-launcher-icon{width:20px;height:20px;font-size:13px}.guide-panel:not(.is-maximized){bottom:calc(166px + env(safe-area-inset-bottom));height:min(480px,calc(100dvh - 340px));max-height:calc(100dvh - 340px)}}
